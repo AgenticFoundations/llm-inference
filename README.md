@@ -178,7 +178,9 @@ client entry point at `http://127.0.0.1:4080/v1`.
 
 The API proxy permits `GET /v1/models`, `POST /v1/chat/completions`, and a
 non-sensitive `/healthz`. Other paths return 404, including LiteLLM admin/key
-management endpoints, docs, and raw Ollama APIs. Chat responses stream without
+management endpoints, docs, and raw Ollama APIs. Only the host name
+`litellm.rohithkankipati.com`, published behind Cloudflare Access, reaches the
+admin UI (`/ui`) and API, still behind LiteLLM's admin login. Chat responses stream without
 Nginx buffering. LiteLLM validates bearer keys on inference and discovery requests.
 
 Native Ollama, the local administrative gateway, and ingress are published on

@@ -35,6 +35,24 @@
       }
     },
     {
+      "alias": "qwen-4-4bit",
+      "name": "Qwen 4 4-bit MLX (NVFP4)",
+      "type": "chat",
+      "model": "qwen4:35b-a3b-nvfp4",
+      "context_window": 262144,
+      "max_input_tokens": 229376,
+      "max_output_tokens": 32768,
+      "keep_alive": "5m",
+      "timeout": 900,
+      "enabled": true,
+      "capabilities": {
+        "input": ["text", "image"],
+        "output": ["text"],
+        "tools": true,
+        "thinking": true
+      }
+    },
+    {
       "alias": "local-image",
       "name": "Image generation (backend not configured)",
       "type": "image_generation",

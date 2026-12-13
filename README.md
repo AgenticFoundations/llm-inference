@@ -42,7 +42,8 @@ make down        # Stop gateway containers and unload configured models; Ollama 
 `make setup` starts nothing and preserves an existing `.env`. The first `make up`
 downloads container images as needed, but never pulls a model. It checks that
 each enabled chat model exists before starting containers. The catalog includes
-`qwen3.8:27b-mxfp8` and `qwen3.8:27b-mlx-bf16`; edit their tags to match your installed models.
+`qwen3.8:27b-mxfp8`, `qwen3.8:27b-mlx-bf16`, and `qwen4:35b-a3b-nvfp4`
+(`qwen-4-4bit`). The project never pulls models.
 
 Configuration precedence is exported shell variables, then `.env`, then defaults
 from `.env.example`. For example, an exported `POSTGRES_PASSWORD` overrides the
@@ -144,10 +145,11 @@ Add `"enabled": false` to retain a chat definition without exposing or loading i
 Aliases are unique across all entries, including disabled ones.
 
 The catalog contains two enabled chat models: `local-coder` for MXFP8 and
-`local-coder-bf16` for BF16. Both currently use a 256K context with 224K reserved
-for input and 32K for output. These are independent settings: each model can use
-a different context, token budget, timeout, and keep-alive. Match the window to the
-model's actual limit. Larger prompts use more memory and take longer to process.
+`local-coder-bf16` for BF16, plus `qwen-4-4bit` for Qwen4 35B-A3B NVFP4 MLX.
+All three currently use a 256K context with 224K reserved for input and 32K for
+output. These are independent settings: each model can use a different context,
+token budget, timeout, and keep-alive. Match the window to the model's actual
+limit. Larger prompts use more memory and take longer to process.
 The existing Ollama application controls global parallelism, residency, and eviction.
 No model is downloaded or preloaded during startup.
 

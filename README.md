@@ -146,8 +146,9 @@ Aliases are unique across all entries, including disabled ones.
 
 The catalog contains two enabled chat models: `local-coder` for MXFP8 and
 `local-coder-bf16` for BF16, plus `qwen-4-4bit` for Qwen4 35B-A3B NVFP4 MLX.
-All three currently use a 256K context with 224K reserved for input and 32K for
-output. These are independent settings: each model can use a different context,
+The Qwen 3.8 models use a 256K context; Qwen 4 uses a 512K context. Each reserves
+32K for output and uses the remaining context budget for input. These are
+independent settings: each model can use a different context,
 token budget, timeout, and keep-alive. Match the window to the model's actual
 limit. Larger prompts use more memory and take longer to process.
 The existing Ollama application controls global parallelism, residency, and eviction.
